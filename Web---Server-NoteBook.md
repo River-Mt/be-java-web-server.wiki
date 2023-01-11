@@ -11,6 +11,35 @@
 - UDP보다 속도가 느림
 - HTML 변경 시 Servlet을 재 컴파일해야 하는 단점이 있다.
 
+# 클라이언트의 요청으로부터 시작되는 웹서버의 처리 순서
+1. 클라이언트가 웹 브라우저에서 서비스 요청. 이때, HTTP 프로토콜 기반으로 요청정보가 만들어져 웹 서버에 전달
+2. 웹 서버는 클라이언트로부터 전달받은 요청정보의 URI를 살펴보고, 서블릿이라면 서블릿 컨테이너에 처리를 넘김
+3. 서블릿 컨테이너는 요청받은 서블릿 클래스 파일을 찾아서 실행
+4. 실행할 때 첫 순서는 최초의 요청인지 파악. 최초의 요청이라면 메모리에 로딩 후 객체를 생성하고 init() 메소드 호출
+5. init() 메소드 실행이 끝난 다음에는 최초의 요청이든지 그렇지 않든지 서블릿 실행 요청이 들어올 때마다 실행되는 작업으로,
+   서블릿 컨테이너는 HttpServletRequest 와 HttpServletResponse 객체 생성
+6. service() 메소드 호출. 이때, 앞에서 생성한 HttpServletRequest 와 HttpServletResponse 객체는 클라이언트에게 보내는 응답정보를 처리할 목적으로 생성
+7. service() 매소드 완료시 클라이언트에게 응답을 보내고 서버에서 실행되는 프로그램은 완료됨. 이때 두 객체 모두 소멸
+
+# HTTP 메시지 
+## Request 
+1. StartLine
+- HTTP Method : GET, POST, PUT, DELETE 등 
+- Request Target 
+- HTTP Version 
+
+2. Header
+- Host : 요청하려는 서버 호스트 이름과 포트번호
+- User-agent : 클라이언트 프로그램 정보 (이 정보를 통해 서버는 클라이언트 프로그램에 맞는 최적의 데이터 전송 가능)
+- Referer : 현재 페이지에 요청한 이전 페이지의 uri 정보
+- Accept : 클라이언트가 처리 가능한 미디어 타입 종류 나열
+- If-Modified-Since : 여기에 쓰여진 시간 이후로 변경된 리소스 취득, 페이지 수정 시 최신 페이지로 교체
+- Authorization : 인증 토큰을 서버로 보낼 때 쓰이는 Header
+- Origin : 서버로 Post 요청을 보낼 때 요청이 어느 주소에 시작되었는지 나타내는 값. 이 값으로 요청을 보낸 주소와 받는 주소가 다르면 CORS 에러 발생
+- Cookie : 쿠키 값이 key-value 로 표현됨
+
+3. Body
+
 # 테스트코드 (assertThat 관련)
 ## isEqualTo
 결과가 기대하는 값과 일치하는지 확인
