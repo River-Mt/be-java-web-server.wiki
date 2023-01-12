@@ -21,8 +21,7 @@
 6. service() 메소드 호출. 이때, 앞에서 생성한 HttpServletRequest 와 HttpServletResponse 객체는 클라이언트에게 보내는 응답정보를 처리할 목적으로 생성
 7. service() 매소드 완료시 클라이언트에게 응답을 보내고 서버에서 실행되는 프로그램은 완료됨. 이때 두 객체 모두 소멸
 
-# HTTP 메시지 
-## Request 
+# Request HTTP 메시지 
 1. StartLine
 - HTTP Method : GET, POST, PUT, DELETE 등 
 - Request Target 
@@ -71,3 +70,20 @@ void charAt_범위_밖() throws Exception {
 - Chaining 
   - isInstanceOf : 예상되는 exception을 .class 형태로 입력
   - hasMessageContaining : exception 메시지에 입력되는 문자열이 포함되는지 확인
+
+# Exception
+- ArrayIndexOutOfBoundException
+  - 배열의 크기보다 크거나 음수 인덱스에 대한 요청이 있을시 발생하는 런타임 에러
+- NullPointerException
+  - null 값을 가지는 객체를 참조하려고 사용할 시 발생하는 런타임 에러
+
+# Git
+## 원격 저장소에서 업데이트 받아오기
+- Alice가 로컬 저장소의 main 브랜치를 업데이트 하려한다.
+- 며칠 전 Bob이 원본 원격 저장소 alice/project에 커밋을 추가했다.
+- 원본 저장소 alice/project에 추가된 3개의 커밋을 로컬 저장소로 가져와 업데이트하고자 한다.
+### fetch
+    fetch를 실행하면 원격 저장소의 내용을 로컬 저장소로 가져오며, 임시로 FETCH_HEAD 라는 이름의 브랜치를 만든다.
+    merge로 가져온 내용을 main 브랜치에 merge 한다. 만약 충돌 발생 시 직접 파일을 수정해야한다.
+### pull
+    fetch와 merge를 연달아 진행한다.
