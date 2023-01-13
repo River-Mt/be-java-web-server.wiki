@@ -87,3 +87,15 @@ void charAt_범위_밖() throws Exception {
     merge로 가져온 내용을 main 브랜치에 merge 한다. 만약 충돌 발생 시 직접 파일을 수정해야한다.
 ### pull
     fetch와 merge를 연달아 진행한다.
+
+# Collection.singletonList()
+- 전달 인자로 들어온 객체만 포함하는 불변의 리스트를 반환하는 메서드
+- Arrays.asList()를 사용하는 경우
+  - 리스트 요소의 속성이 변경되어야 할 때
+  - Arrays.asList()로 만들어진 리스트는 추가, 삭제가 되지는 않지만 요소의 속성은 변경이 가능
+- Collections.singletonList()를 사용하는 경우
+  - 리스트 요소의 주소 값 뿐만 아니라 속성 또한 불변어야 함을 보장해야 할 때 사용
+  - Arrays.asList()와 달리 항상 크기가 1 (크기가 1로 항상 고정)
+  - Collections.singletonList()로 만들어진 리스트는 모든 변경이 불가능
+  - 속도 측면에서 가변인자 -> 배열변환의 과정이 없기 때문에 빠르고, 메모리 측면에서 효율적
+ 
