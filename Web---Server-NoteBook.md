@@ -119,3 +119,67 @@ Logback은 5단계의 로그 레벨을 가진다.
 `Debug` 이하로 설정하고 로깅을 하지 않는 편이 좋다.
 
 > `Debug`, `Trace` 레벨의 로깅은 개발 단계에서만 사용하고 배포 단계에서 사용하지 말자.
+
+# Thread
+## Process란?
+프로세스란 단순히 실행중인 프로그램이라고 할 수 있다.  
+사용자가 작성한 프로그램이 운영체제에 의해 메모리 공간을 할당받아 실행 중인 것을 말함.  
+프로그램에 사용되는 데이터와 메모리 등의 자원 그리고 스레드로 구성됨.
+
+## Thread란?
+프로세스 내에서 실제로 작업을 수행하는 주체.  
+모든 프로세스에는 최소 1개 이상의 스레드가 존재하여 작업을 수행.
+두개 이상의 스레드를 가지는 프로세스를 멀티스레드 프로세스라고 말함.
+
+## Thread의 생성과 실행
+자바에서 스레드를 생성하는 방법에는 두 가지 방법이 있다.
+1. Runnable 인터페이스를 구현 (implements)
+2. Thread 클래스 상속 (extends)
+
+두 방법 모두 스레드를 통해 작업하고 싶은 내용을 run() 메서드에 작성하면 된다.
+
+```java
+class ThreadWithClass extends Thread {
+    public void run() {
+        for (int i = 0; i < 5; i++) {
+            System.out.println(getName()); 
+            try {
+                Thread.sleep(1);          
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+        }
+    }
+}
+
+class ThreadWithRunnable implements Runnable {
+    public void run() {
+        for (int i = 0; i < 5; i++) {
+            System.out.println(Thread.currentThread().getName()); 
+            try {
+                Thread.sleep(1);
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+        }
+    }
+}
+
+public class Thread01 {
+    public static void main(String[] args) {
+        ThreadWithClass thread1 = new ThreadWithClass();       
+        Thread thread2 = new Thread(new ThreadWithRunnable()); 
+        
+        thread1.start(); 
+        thread2.start(); 
+    }
+}
+```
+<img width="274" alt="스크린샷 2023-01-13 오후 12 28 12" src="https://user-images.githubusercontent.com/80745404/212230509-a7619ac3-8e73-4833-9afd-a17304974c4d.png">
+
+## 스레드의 우선순위
+자바에서 각 스레드는 우선순위에 관한 자신만의 필드가 있다.  
+이러한 우선순위에 따라 특정 스레드가 더 많은 시간 동안 작업을 할 수 있도록 설정할 수 있다.  
+getPriority(), setPriority() 메서드를 통해 스레드의 우선순위를 반환하거나 변경할 수 있다.  
+스레드의 우선순위가 가질 수 있는 범위는 1 ~ 10 까지이며, 숫자가 높을수록 우선순위가 높아진다.  
+스레드의 우선순위는 해당 스레드를 생성한 스레드의 우선순위를 상속받게 된다.
